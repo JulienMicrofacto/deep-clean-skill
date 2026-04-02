@@ -1,13 +1,15 @@
 # deep-clean
 
-Full-spectrum consolidation for Claude Code configuration files.
+Full-spectrum consolidation for AI coding agent configuration files.
 
 Most dream/consolidation skills only touch memory files. **deep-clean** audits and optimizes everything:
 
-- `CLAUDE.md` — dead file paths, stale structure docs, outdated endpoint lists
-- `.claude/rules/` — stack mismatches (frontend rules in a backend project), duplications with CLAUDE.md, vague directives
-- `.claude/skills/` — unused skills, stack-irrelevant skills, oversized reference files
-- `memory/` — standard dream consolidation (duplicates, contradictions, stale entries, relative dates)
+- **Context files** (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md` / `.cursorrules` / `.windsurfrules`) — dead file paths, stale structure docs, outdated endpoint lists
+- **Rules** (`.claude/rules/`, `.cursor/rules/`, `.gemini/rules/`, `.agents/rules/`) — stack mismatches, duplications, vague directives
+- **Skills** (`.claude/skills/`, `.agents/skills/`, etc.) — unused skills, stack-irrelevant skills, oversized reference files
+- **Memory** — standard dream consolidation (duplicates, contradictions, stale entries, relative dates)
+
+Works with: **Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, Windsurf**, and any agent supporting the SKILL.md standard.
 
 ## Install
 
@@ -35,9 +37,9 @@ First run is always a **dry run** (audit report only). Review the report, then s
 
 | Issue | Example |
 |-------|---------|
-| Dead file paths | CLAUDE.md says `app/foo/bar.py` but it was deleted 2 weeks ago |
+| Dead file paths | Context file says `app/foo/bar.py` but it was deleted 2 weeks ago |
 | Stack mismatches | `svelte.md` rule in a Python/FastAPI project |
-| Duplicated rules | Same git convention in CLAUDE.md AND `rules/conventions.md` |
+| Duplicated rules | Same git convention in context file AND `rules/conventions.md` |
 | Vague directives | "Write clean code" — no measurable threshold |
 | Stale memory | Memory entry references a function that was renamed |
 | Bloated index | MEMORY.md over 200 lines |
@@ -74,10 +76,11 @@ And add to your `~/.claude/CLAUDE.md`:
 If `~/.claude/.deep-clean-pending` exists at session start, run `/deep-clean` as a background subagent, then delete the flag file.
 ```
 
-## 6 Phases
+## 7 Phases
 
+0. **DETECT** — Identify which agent is running, resolve all paths automatically
 1. **AUDIT** — Scan everything, produce a report of all issues found
-2. **CLAUDE.MD** — Fix dead paths, update structure, remove duplications, strengthen directives
+2. **CONTEXT** — Fix dead paths, update structure, remove duplications, strengthen directives
 3. **RULES** — Archive irrelevant rules, deduplicate, add measurable thresholds
 4. **SKILLS** — Flag unused/irrelevant skills for removal (never auto-removes)
 5. **MEMORY** — Standard dream: dedupe, resolve contradictions, convert relative dates, prune index
